@@ -123,8 +123,8 @@ Configuring brings `dependencies/` up to date: it clones missing submodules, fet
 The `macos-native` branch also builds a native Mac app, FAF Native: the engine, a setup window that fetches and connects the FAF client, and the client's launcher. One script fetches what it needs (pinned and checksummed) and packages the app into `build/dist`:
 
 ```sh
-git clone -b macos-native https://github.com/ScottiDoes/faf-re-mac.git faf-re
-faf-re/macos/build_app.sh
+git clone -b macos-native https://github.com/ScottiDoes/FAF-Native.git
+FAF-Native/macos/build_app.sh
 ```
 
 Requirements, options and sharing the app: [macos/BUILDING.md](macos/BUILDING.md).
