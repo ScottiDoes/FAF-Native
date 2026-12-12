@@ -1,5 +1,13 @@
 #include "moho/ui/UiPrivate.h"
 
+#if defined(FAF_POSIX)
+#include "moho/misc/StartupHelpers.h"
+#include "platform/posix/shell/Shell.h"
+
+#include <algorithm>
+#include <cmath>
+#endif
+
 namespace
 {
   constexpr const char* kCMauiEditSetNewFontHelpText = "Edit:SetNewFont(family, pointsize)";
@@ -525,6 +533,24 @@ namespace
   }
 
 
+#if defined(FAF_POSIX)
+  /**
+   * The point size of an edit box's default font. An edit box whose Lua sets no font (FAF's
+   * input dialog, for one) keeps that default, and the binary's 14 points follow the layout's
+   * scale here: the player's UI Scale times the display's correction (CScApp.cpp,
+   * ApplyUiScaleCorrection), as FAF's Edit:SetFont scales the sizes it is given.
+   */
+  [[nodiscard]] int DefaultEditFontPoints()
+  {
+    float uiScale = moho::OPTIONS_GetFloat("ui_scale");
+    if (!(uiScale > 0.0f)) {
+      uiScale = 1.0f;
+    }
+    uiScale *= faf_posix::shell::LastUiScaleCorrection();
+    return std::max(14, static_cast<int>(std::lround(14.0f * uiScale)));
+  }
+#endif
+
   /**
    * Address: 0x0078F620 (FUN_0078F620, Moho::CMauiEdit::ApplyFontAndRefreshClip)
    *
@@ -544,7 +570,11 @@ namespace
     if (requestedFont.px != nullptr) {
       AssignIntrusiveFont(edit->mFont, requestedFont.px);
     } else {
+#if defined(FAF_POSIX)
+      boost::SharedPtrRaw<CD3DFont> defaultFont = CD3DFont::Create(DefaultEditFontPoints(), "Courier New");
+#else
       boost::SharedPtrRaw<CD3DFont> defaultFont = CD3DFont::Create(14, "Courier New");
+#endif
       AssignIntrusiveFont(edit->mFont, defaultFont.px);
       defaultFont.release();
     }
@@ -2467,7 +2497,11 @@ moho::CMauiEdit::CMauiEdit(
   // ApplyEditFontAndRefreshClip -> release(). The .c's middle `0.0f` argument to
   // sub_78F620 is the elided requested-clip-offset lane already handled inside
   // ApplyEditFontAndRefreshClip (FUN_0078F620).
+#if defined(FAF_POSIX)
+  boost::SharedPtrRaw<CD3DFont> defaultFont = CD3DFont::Create(DefaultEditFontPoints(), "Courier New");
+#else
   boost::SharedPtrRaw<CD3DFont> defaultFont = CD3DFont::Create(14, "Courier New");
+#endif
   ApplyEditFontAndRefreshClip(this, defaultFont);
   defaultFont.release();
 
