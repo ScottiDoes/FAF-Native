@@ -1,4 +1,4 @@
-<!-- Changes to the engine itself (the recovered code, the simulation, gameplay) that aren't about the Mac go to faf-re: https://github.com/Draiget/faf-re. See .github/CONTRIBUTING.md. -->
+<!-- Changes to the engine itself (the recovered code, the simulation, gameplay) that aren't about the Mac don't belong here. See .github/CONTRIBUTING.md. -->
 
 ## What changed
 
@@ -14,7 +14,7 @@
 <!-- Tick one. Mac players share games and replays with Windows players, so whatever the simulation computes must match Windows bit for bit (macos/docs/DETERMINISM.md). -->
 
 - [ ] **Not touched.** The app, the window, rendering, audio, movies, input, scripts or docs only.
-- [ ] **Touched.** Math, the x87 emulation, C runtime functions, threading, compiler flags, or a faf-re file the simulation runs. List the replays you played below.
+- [ ] **Touched.** Math, the x87 emulation, C runtime functions, threading, compiler flags, or an engine file the simulation runs. List the replays you played below.
 
 ## Testing
 

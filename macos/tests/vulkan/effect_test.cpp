@@ -135,7 +135,7 @@ int main(int argc, char** argv)
   if (!faf_posix::shell::Init()) {
     std::_Exit(3);
   }
-  const HWND window = faf_vk_test::CreateTestWindow("faf-re Vulkan effect test", 320, 200);
+  const HWND window = faf_vk_test::CreateTestWindow("FAF Native Vulkan effect test", 320, 200);
   int width = 0;
   int height = 0;
   faf_vk_test::PixelSize(window, width, height);

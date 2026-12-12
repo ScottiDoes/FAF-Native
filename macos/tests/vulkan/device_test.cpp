@@ -79,7 +79,7 @@ int main(int argc, char** argv)
   if (!faf_posix::shell::Init()) {
     return 3;
   }
-  const HWND window = faf_vk_test::CreateTestWindow("faf-re Vulkan device test", 320, 200);
+  const HWND window = faf_vk_test::CreateTestWindow("FAF Native Vulkan device test", 320, 200);
   if (window == nullptr) {
     return 3;
   }

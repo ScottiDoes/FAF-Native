@@ -11,14 +11,14 @@ FAF Native is this engine built natively for Macs with Apple silicon, packaged a
 On a Mac with Apple silicon and macOS 14 or later, with Xcode or Apple's Command Line Tools (`xcode-select --install`):
 
 ```sh
-git clone -b macos-native https://github.com/ScottiDoes/faf-re-mac.git faf-re
-faf-re/macos/build_app.sh
+git clone -b macos-native https://github.com/ScottiDoes/FAF-Native.git
+FAF-Native/macos/build_app.sh
 ```
 
-Or let `macos/get.sh` clone (or update) the repository into `~/faf-re-mac`, run `build_app.sh` and copy the app into Applications, in one go:
+Or let `macos/get.sh` clone (or update) the repository into `~/FAF-Native`, run `build_app.sh` and copy the app into Applications, in one go:
 
 ```sh
-zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/faf-re-mac/macos-native/macos/get.sh)"
+zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/FAF-Native/macos-native/macos/get.sh)"
 ```
 
 Its options are at the top of the script (`FAF_NATIVE_SOURCE`, `FAF_NATIVE_APPLICATIONS=none` to only build, and this script's own below).
@@ -59,7 +59,7 @@ Options (environment variables):
 | `FAF_VULKAN_SDK=<dir>` | use a Vulkan SDK installed elsewhere (its `macOS` folder) |
 | `OUT=<dir>` | where the app, the disk image and the zip go |
 | `SIGN_IDENTITY=<identity>` | sign with this identity instead of ad hoc (see below) |
-| `BUNDLE_ID=<id>` | the app's bundle identifier; the game's is `<id>.game` (default `local.faf-re-mac`) |
+| `BUNDLE_ID=<id>` | the app's bundle identifier; the game's is `<id>.game` (default `local.faf-native`) |
 | `JOBS=<n>` | parallel compile jobs |
 
 ## Newer versions

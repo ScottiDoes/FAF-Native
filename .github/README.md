@@ -1,6 +1,6 @@
 # FAF Native
 
-Forged Alliance Forever on Macs with Apple silicon, running natively. The game is [faf-re](https://github.com/Draiget/faf-re), the rebuilt *Supreme Commander: Forged Alliance* engine, compiled for Apple silicon: no Windows, Wine or game emulation. It plays online FAF games in sync with players on Windows and Linux.
+Forged Alliance Forever on Macs with Apple silicon, running natively. The game is the rebuilt *Supreme Commander: Forged Alliance* engine, compiled for Apple silicon: no Windows, Wine or game emulation. It plays online FAF games in sync with players on Windows and Linux.
 
 <p align="center"><img src="../macos/docs/images/simple-window.png" width="560" alt="The FAF Native window: Ready to play, with a Start FAF Client button"></p>
 
@@ -18,21 +18,21 @@ FAF Native is one app:
 
 ## Download
 
-**[Download FAF Native](https://github.com/ScottiDoes/faf-re-mac/releases/latest/download/FAF-Native.dmg)**. It's signed with a Developer ID and notarized by Apple, so it opens like any other app. Open the disk image, drag FAF Native onto Applications, then open it from there.
+**[Download FAF Native](https://github.com/ScottiDoes/FAF-Native/releases/latest/download/FAF-Native.dmg)**. It's signed with a Developer ID and notarized by Apple, so it opens like any other app. Open the disk image, drag FAF Native onto Applications, then open it from there.
 
-To update, download the newest one and replace the app. Earlier versions and their notes are under [Releases](https://github.com/ScottiDoes/faf-re-mac/releases).
+To update, download the newest one and replace the app. Earlier versions and their notes are under [Releases](https://github.com/ScottiDoes/FAF-Native/releases).
 
 ## Build it yourself
 
 You also need Apple's Command Line Tools (`xcode-select --install` in Terminal) or Xcode, and about 4 GB of free space. In Terminal:
 
 ```sh
-zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/faf-re-mac/macos-native/macos/get.sh)"
+zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/FAF-Native/macos-native/macos/get.sh)"
 ```
 
 This:
 
-1. clones this repository into `~/faf-re-mac`;
+1. clones this repository into `~/FAF-Native`;
 2. builds the app with [`macos/build_app.sh`](../macos/build_app.sh). The first time, it downloads about 520 MB of dependencies, each checked against a pinned SHA-256, and asks you to accept the Vulkan SDK's licences. It then compiles for a while (7 minutes on an M2 Max);
 3. copies `FAF Native.app` into Applications.
 
@@ -42,7 +42,7 @@ You can read [the script](../macos/get.sh) before running it. Options are set in
 
 | Variable | Effect |
 |---|---|
-| `FAF_NATIVE_SOURCE=<dir>` | where the source goes (default `~/faf-re-mac`) |
+| `FAF_NATIVE_SOURCE=<dir>` | where the source goes (default `~/FAF-Native`) |
 | `FAF_NATIVE_APPLICATIONS=<dir>` | where the app goes (default `/Applications`); `none` only builds it |
 | `ACCEPT_VULKAN_SDK_LICENSE=1` | accept the Vulkan SDK's licences without being asked |
 | `SIGN_IDENTITY=<identity>` | sign with your own certificate instead of ad hoc |
@@ -52,11 +52,11 @@ All of `build_app.sh`'s options work here too. They're listed in [macos/BUILDING
 ### By hand
 
 ```sh
-git clone -b macos-native https://github.com/ScottiDoes/faf-re-mac.git
-faf-re-mac/macos/build_app.sh
+git clone -b macos-native https://github.com/ScottiDoes/FAF-Native.git
+FAF-Native/macos/build_app.sh
 ```
 
-The app lands in `faf-re-mac/build/dist`, with a disk image and a zip of it beside it.
+The app lands in `FAF-Native/build/dist`, with a disk image and a zip of it beside it.
 
 ## First run
 
@@ -84,9 +84,9 @@ From then on, FAF Native opens the small window above. **Setup & Settings** brin
 | The app's data (the FAF client, settings, a copied game) | `~/Library/Application Support/FAF Native` |
 | Logs (`launch.log`, `game-output.log`) | `~/Library/Logs/FAF Native` |
 | The FAF client's own data (maps, mods, replays, `client.prefs`) | `~/.faforever` |
-| The source and the build, if you built it | `~/faf-re-mac` |
+| The source and the build, if you built it | `~/FAF-Native` |
 
-To remove FAF Native, delete the app, `~/Library/Application Support/FAF Native`, `~/Library/Logs/FAF Native` and, if you built it, `~/faf-re-mac`. `~/.faforever` belongs to the FAF client. FAF Native's backups of the client's settings are kept there as `client.prefs.before-faf-native-<time>`.
+To remove FAF Native, delete the app, `~/Library/Application Support/FAF Native`, `~/Library/Logs/FAF Native` and, if you built it, `~/FAF-Native`. `~/.faforever` belongs to the FAF client. FAF Native's backups of the client's settings are kept there as `client.prefs.before-faf-native-<time>`.
 
 ## Sharing a build
 

@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Builds FAF Native.app (the native Apple silicon Forged Alliance engine, its setup window and the
 # FAF client's launcher) from a clone of this repository, in one command:
-#   git clone <this repository> faf-re && faf-re/macos/build_app.sh
+#   git clone <this repository> && FAF-Native/macos/build_app.sh
 # The app lands in build/dist: FAF Native.app, and FAF-Native-<commit>.dmg and .zip to pass on.
 # macos/BUILDING.md says more (what the app needs on a player's Mac, newer versions, signing).
 #
@@ -20,7 +20,7 @@
 # Environment:
 #   ACCEPT_VULKAN_SDK_LICENSE=1  accept the Vulkan SDK's licences without being asked
 #   FAF_VULKAN_SDK=<dir>         use a Vulkan SDK installed elsewhere (its macOS folder)
-#   SIGN_IDENTITY, BUNDLE_ID     passed to make_app.sh (default: ad hoc, local.faf-re-mac)
+#   SIGN_IDENTITY, BUNDLE_ID     passed to make_app.sh (default: ad hoc, local.faf-native)
 #   OUT                          folder for the app, the disk image and the zip (default build/dist)
 #   JOBS                         parallel compile jobs (default: all cores)
 #   FAF_BUILD_OWN_TOOLS=1        fetch CMake and Ninja even if this Mac has them (to test that path)

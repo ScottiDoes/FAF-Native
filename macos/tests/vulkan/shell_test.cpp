@@ -90,7 +90,7 @@ int main(int argc, char** argv)
   RECT outer{0, 0, 640, 400};
   ::AdjustWindowRectEx(&outer, WS_OVERLAPPEDWINDOW, FALSE, 0U);
   const HWND frame = ::CreateWindowExW(
-    0U, L"FafVulkanShellTestFrame", L"faf-re Vulkan shell test", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
+    0U, L"FafVulkanShellTestFrame", L"FAF Native Vulkan shell test", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
     outer.right - outer.left, outer.bottom - outer.top, nullptr, nullptr, nullptr, nullptr
   );
   RECT client{};

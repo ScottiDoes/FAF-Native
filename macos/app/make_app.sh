@@ -28,7 +28,7 @@
 #   OUT            folder for the app (default build/app)
 #   SIGN_IDENTITY  codesign identity (default "-", ad hoc). Any other identity also gets the
 #                  hardened runtime and a secure timestamp, as notarization requires.
-#   BUNDLE_ID      the app's bundle identifier (default local.faf-re-mac); the game app's is
+#   BUNDLE_ID      the app's bundle identifier (default local.faf-native); the game app's is
 #                  <BUNDLE_ID>.game
 #   VERSION_NOTE   added to the version line (Info.plist FAFNativeVersion, deploy.sh's VERSION)
 #   FAF_VULKAN_SDK the Vulkan SDK's macOS folder (default: the one the game was configured with,
@@ -44,7 +44,7 @@ EXE=${FAF_GAME_EXE:-$root/build/macos/faf_game}
 OUT=${OUT:-$root/build/app}
 OUT=${OUT:A}
 SIGN_IDENTITY=${SIGN_IDENTITY:--}
-BUNDLE_ID=${BUNDLE_ID:-local.faf-re-mac}
+BUNDLE_ID=${BUNDLE_ID:-local.faf-native}
 TARGET=${MACOS_DEPLOYMENT_TARGET:-14.0}
 SDK=${FAF_VULKAN_SDK:-$(sed -n 's/^FAF_VULKAN_SDK:PATH=//p' "${EXE:h}/CMakeCache.txt" 2>/dev/null)}
 SDK=${SDK:-$root/macos/vendor/VulkanSDK/$(sed -n 's/^VULKAN_SDK_VERSION=//p' "$root/macos/vendor/versions.sh")/macOS}

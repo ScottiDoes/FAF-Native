@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is the macOS port of [faf-re](https://github.com/Draiget/faf-re): FAF Native, the engine built natively for Apple Silicon. Contributions here are about Mac compatibility.
+This repository is FAF Native: the rebuilt *Supreme Commander: Forged Alliance* engine, built natively for Apple silicon. Contributions here are about Mac compatibility.
 
 ## What belongs here
 
@@ -12,16 +12,16 @@ This repository is the macOS port of [faf-re](https://github.com/Draiget/faf-re)
 
 ## What doesn't
 
-Changes to the engine itself (the recovered code, the simulation, gameplay, features for every platform) belong in [faf-re](https://github.com/Draiget/faf-re). They come to the Mac with the next sync. A bug that also happens on Windows goes there too.
+Changes to the engine itself (the recovered code, the simulation, gameplay, features for every platform) don't belong here. Neither does a bug that also happens on Windows.
 
-## Keep the engine code close to faf-re
+## Keep Mac changes apart from the engine code
 
-The port is merged with faf-re often, so every changed line in a faf-re file is a possible conflict. faf-re also takes the Mac changes it wants from here, so make them easy to take.
+The engine code (everything outside `macos/`, `.github/` and `src/platform/posix/`) also builds for Windows and Linux, and those builds must stay as they are.
 
 - Put Mac code in `macos/` or `src/platform/posix/` where you can.
-- When a faf-re file has to change, keep the change small and inside `#if defined(FAF_POSIX)`, so other builds stay as they are.
-- Put a change to faf-re files in a commit of its own, apart from Mac-only work (the app, `.github/`, releases), so it can be taken whole.
-- Leave the top-level `README.md` and `CONTRIBUTING.md` alone: they're faf-re's. The Mac versions are in `.github/`.
+- When an engine file has to change, keep the change small and inside `#if defined(FAF_POSIX)`, so other builds stay as they are.
+- Put a change to engine files in a commit of its own, apart from Mac-only work (the app, `.github/`, releases).
+- Leave the top-level `README.md` and `CONTRIBUTING.md` alone: they're the engine's. The Mac versions are in `.github/`.
 
 ## Games must match Windows
 
@@ -33,8 +33,8 @@ Changes to the app, the window, rendering, audio or docs don't need one. Say wha
 
 - One topic per pull request.
 - Build it with [macos/BUILDING.md](../macos/BUILDING.md) and say which Mac and macOS version you tested on.
-- Commit and pull request titles follow faf-re's rules ([Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)): `<type>(<scope>): <what's true after the change>`, e.g. `fix(macos): ...`, `feat(macos/app): ...`, `build(macos): ...`. The types are in faf-re's [CONTRIBUTING.md](../CONTRIBUTING.md).
-- No AI or bot attribution lines (`Co-Authored-By: ...`) in commit messages: faf-re's checks reject them.
+- Commit and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<scope>): <what's true after the change>`, e.g. `fix(macos): ...`, `feat(macos/app): ...`, `build(macos): ...`. The types are in the top-level [CONTRIBUTING.md](../CONTRIBUTING.md).
+- No AI or bot attribution lines (`Co-Authored-By: ...`) in commit messages: the checks reject them.
 - Say what you couldn't test.
 
 Files in `macos/` are under the MIT licence ([macos/LICENSE](../macos/LICENSE)), and contributions to them are too.

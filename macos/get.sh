@@ -1,20 +1,20 @@
 #!/bin/zsh
 # Gets, builds and installs FAF Native.app in one command, from Terminal on a Mac with Apple silicon:
-#   zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/faf-re-mac/macos-native/macos/get.sh)"
-# It clones this repository into ~/faf-re-mac (or updates the clone an earlier run made), builds
+#   zsh -c "$(curl -fsSL https://raw.githubusercontent.com/ScottiDoes/FAF-Native/macos-native/macos/get.sh)"
+# It clones this repository into ~/FAF-Native (or updates the clone an earlier run made), builds
 # the app with macos/build_app.sh, and copies it into /Applications. Run it again to update.
 # (Not "curl ... | zsh": build_app.sh reads the answer to the Vulkan SDK's licence question from
 # the terminal.)
 #
 # Environment:
-#   FAF_NATIVE_SOURCE=<dir>        where the source goes (default ~/faf-re-mac)
+#   FAF_NATIVE_SOURCE=<dir>        where the source goes (default ~/FAF-Native)
 #   FAF_NATIVE_APPLICATIONS=<dir>  where the app goes (default /Applications); "none" only builds it
 #   FAF_NATIVE_REPO, FAF_NATIVE_BRANCH  what to build (default this repository's macos-native branch)
 #   and build_app.sh's own: ACCEPT_VULKAN_SDK_LICENSE, SIGN_IDENTITY, BUNDLE_ID, OUT, JOBS, ...
 set -eu
-repo=${FAF_NATIVE_REPO:-https://github.com/ScottiDoes/faf-re-mac.git}
+repo=${FAF_NATIVE_REPO:-https://github.com/ScottiDoes/FAF-Native.git}
 branch=${FAF_NATIVE_BRANCH:-macos-native}
-src=${${FAF_NATIVE_SOURCE:-$HOME/faf-re-mac}:A}
+src=${${FAF_NATIVE_SOURCE:-$HOME/FAF-Native}:A}
 apps=${FAF_NATIVE_APPLICATIONS:-/Applications}
 
 step() { print -P "\n%B==> $*%b" }
