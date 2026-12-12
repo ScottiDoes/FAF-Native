@@ -761,6 +761,45 @@ int main()
     CHECK(!"wxEVT_MOUSEWHEEL");
   }
 
+  // Cocoa reports a Shift-remapped wheel on SDL's horizontal axis.
+  {
+    SDL_Event e{};
+    e.type = SDL_EVENT_MOUSE_WHEEL;
+    e.wheel.windowID = frameId;
+    e.wheel.mouse_x = 20.0f;
+    e.wheel.mouse_y = 30.0f;
+    e.wheel.x = -1.0f;
+    Clear();
+    PushAndPump(e);
+    CHECK_EQ(CountMessages(viewportHwnd, WM_MOUSEWHEEL), 0);
+
+    PushAndPump(KeyEvent(frameId, true, SDL_SCANCODE_LSHIFT, SDLK_LSHIFT, SDL_KMOD_LSHIFT));
+    PushAndPump(KeyEvent(frameId, true, SDL_SCANCODE_LCTRL, SDLK_LCTRL, SDL_KMOD_LSHIFT | SDL_KMOD_LCTRL));
+    PushAndPump(e);
+    CHECK_EQ(CountMessages(viewportHwnd, WM_MOUSEWHEEL), 1);
+    const WxRecord* shifted = FindEvent(wxEVT_MOUSEWHEEL, "viewport");
+    CHECK(shifted != nullptr);
+    if (shifted != nullptr) {
+      CHECK_EQ(shifted->wheel, WHEEL_DELTA);
+      CHECK(shifted->shift && shifted->ctrl);
+    }
+
+    e.wheel.direction = SDL_MOUSEWHEEL_FLIPPED;
+    PushAndPump(e);
+    e.wheel.direction = SDL_MOUSEWHEEL_NORMAL;
+    e.wheel.y = -0.25f;
+    PushAndPump(e);
+    CHECK_EQ(CountMessages(viewportHwnd, WM_MOUSEWHEEL), 3);
+    if (const Message* flipped = FindMessage(viewportHwnd, WM_MOUSEWHEEL, 1)) {
+      CHECK_EQ(GET_WHEEL_DELTA_WPARAM(flipped->wParam), -WHEEL_DELTA);
+    }
+    if (const Message* vertical = FindMessage(viewportHwnd, WM_MOUSEWHEEL, 2)) {
+      CHECK_EQ(GET_WHEEL_DELTA_WPARAM(vertical->wParam), -WHEEL_DELTA / 4);
+    }
+    PushAndPump(KeyEvent(frameId, false, SDL_SCANCODE_LCTRL, SDLK_LCTRL, SDL_KMOD_LSHIFT));
+    PushAndPump(KeyEvent(frameId, false, SDL_SCANCODE_LSHIFT, SDLK_LSHIFT, SDL_KMOD_NONE));
+  }
+
   // --- 6. Keyboard ----------------------------------------------------------------------------
   std::printf("== keyboard\n");
   Clear();
