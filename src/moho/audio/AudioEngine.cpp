@@ -89,6 +89,34 @@ namespace
     ) = nullptr;
   };
 
+#if defined(FAF_POSIX)
+} // namespace
+
+// POSIX build: both entry points are in the game itself, on FAudio's F3DAudio
+// (platform/posix/audio/X3DAudioFact.cpp). There is no DLL to load them from.
+extern "C" void X3DAudioInitialize(std::uint32_t speakerChannelMask, float speedOfSound, void* instance);
+extern "C" void X3DAudioCalculate(
+  const void* instance,
+  const moho::Audio3DListener* listener,
+  const moho::Audio3DEmitter* emitter,
+  std::uint32_t flags,
+  moho::Audio3DDspSettings* dspSettings
+);
+
+namespace
+{
+  const X3DAudioFunctions& X3DAudio()
+  {
+    static const X3DAudioFunctions functions = [] {
+      X3DAudioFunctions builtIn;
+      builtIn.mInitialize = &X3DAudioInitialize;
+      builtIn.mCalculate = &X3DAudioCalculate;
+      gpg::Logf("SND: 3D audio from FAudio's F3DAudio, built in");
+      return builtIn;
+    }();
+    return functions;
+  }
+#else
   const X3DAudioFunctions& X3DAudio()
   {
     static const X3DAudioFunctions functions = [] {
@@ -113,6 +141,7 @@ namespace
     }();
     return functions;
   }
+#endif
 } // namespace
 
 namespace moho
