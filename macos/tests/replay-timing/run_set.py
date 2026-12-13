@@ -4,7 +4,7 @@ whole set took on this machine, and each replay's wall time and verdict. Python 
 library only; run with `python3 -I`. The same tool runs on a Mac at home and on GitHub's Macs.
 
   run_set.py --replays <folder of <id>.scfareplay> --out <folder> [--jobs N] [--shard i/n]
-             [--list selected.json] [--speed 50] [--maxmin 60]
+             [--list selected.json] [--speed 50] [--maxmin 90]
 
 Environment: FAF_RUN_DIR (the run folder) and FAF_REPLAY_EXE (the runner), as run_replay.sh
 reads them. Replays are started longest game first (--list gives the lengths), so the set ends
@@ -67,7 +67,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     parser.add_argument("--shard", default="0/1")
     parser.add_argument("--speed", type=int, default=50)
-    parser.add_argument("--maxmin", type=int, default=60)
+    parser.add_argument("--maxmin", type=int, default=90)
     args = parser.parse_args()
     for name in ("FAF_RUN_DIR", "FAF_REPLAY_EXE"):
         if not os.environ.get(name):
