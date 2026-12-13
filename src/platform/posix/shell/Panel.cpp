@@ -320,6 +320,40 @@ namespace faf_posix::shell
     return gLastUiScaleCorrection.load(std::memory_order_relaxed);
   }
 
+  int DisplayTopInset() noexcept
+  {
+    if (!IsActive()) {
+      return 0;
+    }
+    SDL_Window* window = nullptr;
+    {
+      std::lock_guard<std::recursive_mutex> guard(detail::S().lock);
+      for (const HWND handle : detail::S().topLevels) {
+        const detail::WindowRecord* const top = detail::Find(handle);
+        if (top != nullptr && top->sdl != nullptr && top->visible) {
+          window = top->sdl;
+          break;
+        }
+      }
+    }
+    // SDL reports the screen's safe area for a full-screen window only; a window on the desktop
+    // sits under the menu bar, clear of the housing.
+    if (window == nullptr || (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) == 0) {
+      return 0;
+    }
+    // A Mac without a camera housing can try the layout: FAF_SHELL_TEST_TOP_INSET=<pixels> stands
+    // in for the screen's inset, full screen only, as the real one.
+    if (const char* const test = std::getenv("FAF_SHELL_TEST_TOP_INSET"); test != nullptr && test[0] != '\0') {
+      return std::clamp(std::atoi(test), 0, 512);
+    }
+    SDL_Rect safe{};
+    if (!SDL_GetWindowSafeArea(window, &safe) || safe.y <= 0) {
+      return 0;
+    }
+    const float density = SDL_GetWindowPixelDensity(window);
+    return static_cast<int>(std::lround(static_cast<float>(safe.y) * (density > 0.0f ? density : 1.0f)));
+  }
+
   void SetFullscreenMode(const int width, const int height, const int refreshRate) noexcept
   {
     PanelState& p = P();

@@ -78,6 +78,14 @@ namespace faf_posix::shell
   // from any thread (the engine-drawn debug overlays, SimDriver.cpp REN_DebugTextScale).
   [[nodiscard]] float LastUiScaleCorrection() noexcept;
 
+  // The height, in the game's pixels, of the strip at the top of the game's window that the
+  // display's camera housing (the notch of a MacBook) cuts into: the screen's top safe-area
+  // inset while the window is full screen in a mode that reaches under the housing, else 0 (a
+  // window on the desktop, a display without a housing, a full-screen mode that ends below it,
+  // before Init()). The macos/fafengine-macos hook moves FAF's top-centre menu down by it (Lua
+  // FafDisplayTopInset()), as the housing would cover the menu's middle.
+  [[nodiscard]] int DisplayTopInset() noexcept;
+
   // The Mac's preferred languages (System Settings > General > Language & Region), most
   // preferred first, as BCP 47 tags ("en-US", "zh-Hans-CN"): the one at `index`, copied into
   // `tag` (`size` bytes, null-terminated). False past the end. Works without Init().
